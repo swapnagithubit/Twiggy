@@ -1,0 +1,24 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "evals"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @twiggy/api",
+    "dev:web": "npm run dev -w @twiggy/web",
+    "build": "npm run build -w @twiggy/web",
+    "test": "npm run test -w @twiggy/core && npm run test -w @twiggy/api && npm run test -w @twiggy/evals",
+    "seed": "npm run seed -w @twiggy/api",
+    "eval": "npm run eval -w @twiggy/evals",
+    "typecheck": "tsc -p apps/api --noEmit && tsc -p packages/core --noEmit && tsc -p evals --noEmit && tsc -p apps/web --noEmit",
+    "eval:dry": "npm run eval:dry -w @twiggy/evals"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

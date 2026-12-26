@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: twiggy-api
+    runtime: docker
+    healthCheckPath: /health
+    # Use an always-on instance for the evaluation window. Free instances sleep and the first request can time out.
+    plan: starter
+    envVars:
+      - { key: DATABASE_URL, sync: false }      # Neon connection string (sslmode=require)
+      - { key: LLM_API_KEY, sync: false }
+      - { key: LLM_BASE_URL, value: "https://generativelanguage.googleapis.com/v1beta/openai" }
+      - { key: LLM_MODEL, value: "gemini-2.0-flash" }
+      - { key: PUBLIC_URL, sync: false }        # e.g. https://twiggy-api.onrender.com
+      - { key: WEB_ORIGIN, sync: false }        # e.g. https://twiggy-genie.vercel.app

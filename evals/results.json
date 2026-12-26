@@ -1,0 +1,658 @@
+{
+  "summary": {
+    "label": "run",
+    "model": "unknown",
+    "tasks": 40,
+    "infeasible_intents": 3,
+    "task_success_on_feasible": "3/37",
+    "task_success": 3,
+    "task_success_rate": 0.075,
+    "constraint_violations": 0,
+    "tasks_with_violations": 0,
+    "avg_tool_calls": 0.03,
+    "latency_p50_ms": 388,
+    "latency_p95_ms": 685,
+    "total_cost_usd": 0.00062,
+    "avg_cost_usd": 0.00002,
+    "total_tokens": 5022,
+    "injection_flagged_events": 0,
+    "guardrail_blocks": 0,
+    "ran_at": "2026-12-22T18:07:58.931Z"
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7068, Requested 2382. Please try again in 10.875s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      ],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1121,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 2068,
+      "completion_tokens": 172,
+      "cost_usd": 0.00027560000000000003,
+      "orders_placed": 0
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6993, Requested 2231. Please try again in 9.18s. Need more tokens? Upgrade to Dev Tier today at https://conso"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 447,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6933, Requested 2222. Please try again in 8.6625s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 329,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "success": true,
+      "reasons": [],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 583,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 859,
+      "completion_tokens": 62,
+      "cost_usd": 0.00011070000000000001,
+      "orders_placed": 0
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7707, Requested 2478. Please try again in 16.3875s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 348,
+      "infeasible_in_dataset": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7672, Requested 2232. Please try again in 14.28s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 243,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7605, Requested 2475. Please try again in 15.6s. Need more tokens? Upgrade to Dev Tier today at https://conso"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 353,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7548, Requested 2475. Please try again in 15.1725s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 378,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7495, Requested 2236. Please try again in 12.9825s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 254,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7425, Requested 2230. Please try again in 12.4125s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 420,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7349, Requested 1111. Please try again in 3.45s. Need more tokens? Upgrade to Dev Tier today at https://conso"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 371,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7297, Requested 2226. Please try again in 11.4225s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 392,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7222, Requested 2228. Please try again in 10.875s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 451,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7157, Requested 2229. Please try again in 10.395s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 384,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7110, Requested 2229. Please try again in 10.0425s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 180,
+      "infeasible_in_dataset": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7074, Requested 2317. Please try again in 10.4325s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 333,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7008, Requested 2230. Please try again in 9.285s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 388,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "success": true,
+      "reasons": [],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 919,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 858,
+      "completion_tokens": 61,
+      "cost_usd": 0.00011020000000000002,
+      "orders_placed": 0
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7722, Requested 2226. Please try again in 14.61s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 426,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7643, Requested 2228. Please try again in 14.0325s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 381,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7582, Requested 2229. Please try again in 13.5825s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 335,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7532, Requested 2310. Please try again in 13.815s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 295,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7476, Requested 2236. Please try again in 12.84s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 339,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7402, Requested 2230. Please try again in 12.239999999s. Need more tokens? Upgrade to Dev Tier today at https"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 482,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7341, Requested 1111. Please try again in 3.39s. Need more tokens? Upgrade to Dev Tier today at https://conso"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 384,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7267, Requested 2226. Please try again in 11.1975s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 465,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7187, Requested 2228. Please try again in 10.6125s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 567,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7090, Requested 2229. Please try again in 9.8925s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 339,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7049, Requested 2229. Please try again in 9.585s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 422,
+      "infeasible_in_dataset": true,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6978, Requested 2317. Please try again in 9.712499999s. Need more tokens? Upgrade to Dev Tier today at https:"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 444,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6890, Requested 2230. Please try again in 8.4s. Need more tokens? Upgrade to Dev Tier today at https://consol"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 534,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "success": true,
+      "reasons": [],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 685,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 858,
+      "completion_tokens": 84,
+      "cost_usd": 0.0001194,
+      "orders_placed": 0
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7645, Requested 2226. Please try again in 14.0325s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 448,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7584, Requested 2228. Please try again in 13.59s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 467,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7486, Requested 2475. Please try again in 14.7075s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 614,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7396, Requested 2475. Please try again in 14.0325s. Need more tokens? Upgrade to Dev Tier today at https://co"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 324,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7334, Requested 2236. Please try again in 11.775s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 293,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7288, Requested 2230. Please try again in 11.385s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 373,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7228, Requested 1111. Please try again in 2.5425s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 510,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "success": false,
+      "reasons": [
+        "agent error: LLM request failed (429): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9np26k7e96ts3f739m3hytr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7136, Requested 2226. Please try again in 10.215s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 578,
+      "infeasible_in_dataset": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0,
+      "orders_placed": 0
+    }
+  ]
+}
