@@ -1,3 +1,4 @@
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadConfig } from "./config.js";
 import { openDb } from "./db.js";
@@ -16,10 +17,28 @@ export async function bootstrap(env: NodeJS.ProcessEnv = process.env) {
   return { app, ctx, seeded };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+async function start() {
   const { app, ctx, seeded } = await bootstrap();
-  app.listen(ctx.cfg.port, () => {
-    console.log(`Twiggy API on :${ctx.cfg.port}  (db: ${ctx.cfg.databaseUrl ? "postgres" : "embedded pglite"}, catalogue: ${JSON.stringify(seeded)})`);
+  const server = app.listen(ctx.cfg.port, ctx.cfg.host, () => {
+    console.log(
+      `Twiggy API listening on http://${ctx.cfg.host}:${ctx.cfg.port} (db: ${ctx.cfg.databaseUrl ? "postgres" : "embedded pglite"}, catalogue: ${JSON.stringify(seeded)})`,
+    );
     console.log(`MCP endpoint: ${ctx.cfg.publicUrl}/mcp`);
+  });
+
+  server.on("error", (err) => {
+    console.error("Failed to start Twiggy API HTTP server:", err);
+    process.exit(1);
+  });
+}
+
+const isMain =
+  Boolean(process.argv[1]) &&
+  fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+
+if (isMain) {
+  start().catch((err) => {
+    console.error("Twiggy API startup failed during database initialization or server boot:", err);
+    process.exit(1);
   });
 }

@@ -10,4 +10,4 @@ COPY evals/package.json evals/package.json
 COPY data data
 RUN npm install --omit=dev --workspace @twiggy/api --workspace @twiggy/core --include-workspace-root
 EXPOSE 8787
-CMD ["npx", "tsx", "apps/api/src/server.ts"]
+CMD ["./node_modules/.bin/tsx", "apps/api/src/server.ts"]

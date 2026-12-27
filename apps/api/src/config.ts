@@ -1,5 +1,6 @@
 export interface Config {
   port: number;
+  host: string;
   databaseUrl: string | null;
   pgliteDir: string | null;
   enforceHours: boolean;
@@ -14,9 +15,12 @@ export interface Config {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  const port = Number(env.PORT ?? 8787);
+  const rawPort = Number(env.PORT);
+  const port = Number.isInteger(rawPort) && rawPort > 0 ? rawPort : 8787;
+  const host = env.HOST || "0.0.0.0";
   return {
     port,
+    host,
     databaseUrl: env.DATABASE_URL || null,
     pgliteDir: env.PGLITE_DIR || null,
     enforceHours: env.ENFORCE_HOURS === "true",
