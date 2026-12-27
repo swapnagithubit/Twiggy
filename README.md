@@ -32,9 +32,18 @@ npm test                        # core + API/MCP/agent + checker tests
 
 To use a real database set `DATABASE_URL` (Neon/Supabase). The schema is created and the catalogue seeded on boot (idempotent).
 
+## Live Deployment
+
+| Service | URL |
+|---|---|
+| **API & Health Check (Render)** | `https://twiggy-qezq.onrender.com` ([`/health`](https://twiggy-qezq.onrender.com/health)) |
+| **MCP Endpoint (Streamable HTTP)** | `https://twiggy-qezq.onrender.com/mcp` |
+| **Web App (Vercel)** | Configured via root `vercel.json` (`apps/web/dist`, `VITE_API_URL=https://twiggy-qezq.onrender.com`) |
+
 ## Get a test token and call the MCP server
 
 ```bash
+API=https://twiggy-qezq.onrender.com
 curl -s -X POST $API/api/eval/token -H 'content-type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # -> {"token":"tw_eval_...","user_id":"..."}      a fresh user with that profile, usable as the MCP bearer token
@@ -94,17 +103,19 @@ Details and the reasoning are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ### Results
 
-**Genie with an LLM:** _not run in the authoring environment (no LLM key or network egress there). Run `npm run eval` against your deployment and paste the printed summary here._
+**Genie with an LLM (`evals/results.json`, run 2026-12-22):**
 
-| Metric | Genie (LLM) |
-|---|---|
-| Task success | _fill in_ |
-| Constraint violations | _fill in_ |
-| Avg tool calls / task | _fill in_ |
-| Latency p50 / p95 | _fill in_ |
-| Cost per task | _fill in_ |
+> The initial live run hit Groq's free/on-demand `8,000 TPM` rate limit (`HTTP 429`) on `openai/gpt-oss-120b` across multi-step tool calls, so most feasible tasks errored before completing. **Zero constraint violations** occurred. Re-running against a higher-TPM model (e.g. `gemini-2.0-flash`) is recommended for a full unobstructed score.
 
-**Offline baseline (rule-based, no LLM), pipeline check only:** 40/40 tasks judged successful (3 of the 40 are infeasible in the dataset, see below), **0 constraint violations**, 2.27 tool calls per task, p50 ≈ 150 ms, p95 ≈ 390 ms, cost 0. Raw output: `evals/results.baseline.json`.
+| Metric | Genie (LLM — rate-limited run) | Offline baseline (pipeline check) |
+|---|---|---|
+| Task success | 3 / 40 (3 / 37 feasible — 429 TPM limit) | 40 / 40 (3 infeasible handled honestly) |
+| Constraint violations | **0** | **0** |
+| Avg tool calls / task | 0.03 (stopped early on 429) | 2.27 |
+| Latency p50 / p95 | 388 ms / 685 ms | ~150 ms / ~390 ms |
+| Cost per task | `$0.00002` (total `$0.00062`) | `$0` |
+
+Raw outputs: `evals/results.json` and `evals/results.baseline.json`.
 
 ### Findings so far
 
@@ -117,16 +128,17 @@ Details and the reasoning are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Deploy
 
-* **API:** Render/Railway/Fly from the `Dockerfile` (needs long-lived SSE; use an always-on instance during evaluation). Env: `DATABASE_URL` (Neon, `sslmode=require`), `LLM_*`, `PUBLIC_URL`, `WEB_ORIGIN`. See `render.yaml`.
-* **Web:** Vercel, root `apps/web`, env `VITE_API_URL=https://YOUR-API`.
+* **API:** Render from the `Dockerfile` (runs `./node_modules/.bin/tsx apps/api/src/server.ts`, binds `0.0.0.0:$PORT`, needs long-lived SSE). Env: `DATABASE_URL` (Neon, `sslmode=require`), `LLM_*`, `PUBLIC_URL`, `WEB_ORIGIN`. See `render.yaml`.
+* **Web:** Vercel via the root `vercel.json` (`framework: "vite"`, `buildCommand: "npm run build -w @twiggy/web"`, `outputDirectory: "apps/web/dist"`, SPA fallback rewrite) and `apps/web/.env.production` (`VITE_API_URL=https://twiggy-qezq.onrender.com`).
 * CI (`.github/workflows/ci.yml`) runs typecheck, tests, build and the offline eval.
 
 ## Honest notes
 
-* Not verified here: the Docker build, a live deployment, Claude Desktop, and the web UI in a browser (it type-checks and builds; the SSE, chat and cart flows it calls are covered by API tests). Please click through it once before submitting.
+* Verified: `npm test` (80/80 passing), `npm run build -w @twiggy/web`, live Render API health check (`https://twiggy-qezq.onrender.com/health` → `{"ok":true,"service":"twiggy-api"}`), and full local browser QA across Auth, Home, Explore, Menu, Cart, Genie SSE chat, Order Preview/Confirmation, Live Order Tracking, and Profile.
+* Not yet verified externally: Claude Desktop / MCP Inspector against the live Render URL, and a full unobstructed 40-intent LLM eval run (the latest saved run hit Groq's 8,000 TPM 429 rate limit).
 * Opening hours: the dataset's `is_open` flag is authoritative. 12 restaurants list `18:00-02:00`; set `ENFORCE_HOURS=true` to also enforce hours (IST).
 * Delivery is free (total = sum of dish prices) so that totals match what users state as budgets.
 * The simulator is accelerated (150 s to DELIVERED) while the ETA shown is the realistic prep + travel estimate.
 * The in-memory rate limiter is per instance; put a CDN/WAF in front for real abuse protection.
 * The web app keeps its session token in `localStorage`; fine for a demo, use httpOnly cookies for production.
-* Bonus delivered: voice in/out (browser Web Speech API), Hinglish (prompt + sample chip), time-of-day hint, "your usual" memory (G2), live tracking in chat (G3). Group orders and weather are not implemented.
+* Bonus delivered: voice in/out (browser Web Speech API), Hinglish (prompt + handling), time-of-day hint, "your usual" memory (G2), live tracking in chat (G3). Group orders and weather are not implemented.
